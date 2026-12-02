@@ -1,0 +1,47 @@
+spring:
+  name: Akly - Food Delivery Platform
+
+  config:
+    import: optional:file:.env[.properties]
+
+  # Database Connection
+  datasource:
+    url: jdbc:postgresql://localhost:5432/akly
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  sql:
+    init:
+      mode: always
+      platform: postgresql
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 25MB
+
+logging:
+  level:
+    org:
+      springframework:
+        security: TRACE
+
+security:
+  jwt:
+    secret-key: ${JWT_SECRET}
+    expiration-time: ${JWT_EXPIRATION_TIME}
+
+aws:
+  region: eu-north-1
+  bucket-name: get-started-s3-1a-2m-1h
+  base-url: https://get-started-s3-1a-2m-1h.s3.eu-north-1.amazonaws.com/
